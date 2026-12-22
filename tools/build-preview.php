@@ -7,6 +7,7 @@
 define( 'ABSPATH', __DIR__ );
 define( 'THEME', dirname( __DIR__ ) . '/theme/smartversum' );
 define( 'DOCS', dirname( __DIR__ ) . '/docs' );
+define( 'VORSCHAU', 'https://mwcgn.github.io/smartversum-onepager/' );
 $GLOBALS['portal'] = $argv[1] ?? '';
 
 // Minimale Ersatzfunktionen für WordPress
@@ -22,10 +23,12 @@ function language_attributes() { echo 'lang="de"'; }
 function bloginfo() { echo 'UTF-8'; }
 function body_class() { echo 'class="home"'; }
 function wp_body_open() {}
+function wp_json_encode( $d, $f = 0 ) { return json_encode( $d, $f ); }
 function wp_head() {
+	sv_meta( VORSCHAU, VORSCHAU . 'assets/' );
 	echo '<title>' . esc_html( sv_opt( 'titel' ) . ' – ' . sv_opt( 'slogan' ) ) . "</title>\n";
 	echo "\t<meta name=\"robots\" content=\"noindex, nofollow\">\n";
-	echo "\t<link rel=\"stylesheet\" href=\"./assets/css/main.css?v=1.0.1\">\n";
+	echo "\t<link rel=\"stylesheet\" href=\"./assets/css/main.css?v=1.1.0\">\n";
 }
 function wp_footer() { echo "<script src=\"./assets/js/main.js\"></script>\n"; }
 function get_header() { require THEME . '/header.php'; }

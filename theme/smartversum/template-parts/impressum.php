@@ -10,22 +10,18 @@
 
 	<div class="firmen">
 <?php
-$sv_firmen = array(
-	array( 'SmartVersum Köln GmbH', 'HRB 46255', 'DE121982396' ),
-	array( 'SmartVersum Hoch GmbH', 'HRB 96918', 'DE815564171' ),
-);
-foreach ( $sv_firmen as $sv_firma ) :
+foreach ( sv_firmen() as $sv_firma ) :
 	?>
 		<section>
-			<h3><?php echo esc_html( $sv_firma[0] ); ?></h3>
+			<h3><?php echo esc_html( $sv_firma['name'] ); ?></h3>
 			<p>Albin-Köbis-Str. 6<br>51147 Köln</p>
 			<p>Vertreten durch die Geschäftsführerin:<br>Ute Jonath</p>
 			<p>Telefon: <a href="<?php echo esc_attr( sv_tel_link() ); ?>"><?php echo esc_html( sv_opt( 'telefon' ) ); ?></a><br>
 			E-Mail: <a href="mailto:<?php echo esc_attr( sv_opt( 'email' ) ); ?>"><?php echo esc_html( sv_opt( 'email' ) ); ?></a></p>
 			<p>Eintragung im Handelsregister<br>
 			Registergericht: Amtsgericht Köln<br>
-			Registernummer: <?php echo esc_html( $sv_firma[1] ); ?></p>
-			<p>Umsatzsteuer-Identifikationsnummer gemäß §&nbsp;27a Umsatzsteuergesetz:<br><?php echo esc_html( $sv_firma[2] ); ?></p>
+			Registernummer: <?php echo esc_html( $sv_firma['hrb'] ); ?></p>
+			<p>Umsatzsteuer-Identifikationsnummer gemäß §&nbsp;27a Umsatzsteuergesetz:<br><?php echo esc_html( $sv_firma['ust'] ); ?></p>
 		</section>
 <?php endforeach; ?>
 	</div>

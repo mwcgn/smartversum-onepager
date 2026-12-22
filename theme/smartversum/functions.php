@@ -103,3 +103,74 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		) );
 	}
 } );
+
+/** Firmendaten für Impressum und Schema.org. */
+function sv_firmen() {
+	return array(
+		array( 'name' => 'SmartVersum Köln GmbH', 'hrb' => 'HRB 46255', 'ust' => 'DE121982396' ),
+		array( 'name' => 'SmartVersum Hoch GmbH', 'hrb' => 'HRB 96918', 'ust' => 'DE815564171' ),
+	);
+}
+
+/** Canonical, OpenGraph und Schema.org für die Startseite. */
+function sv_meta( $url, $assets ) {
+	$titel = sv_opt( 'titel' ) . ' – ' . sv_opt( 'slogan' );
+	$text  = sv_opt( 'unternehmen' );
+	$bild  = $assets . 'img/vorschaubild.png';
+
+	echo '<link rel="canonical" href="' . esc_url( $url ) . "\">\n";
+	$og = array(
+		'og:type'         => 'website',
+		'og:locale'       => 'de_DE',
+		'og:site_name'    => sv_opt( 'titel' ),
+		'og:title'        => $titel,
+		'og:description'  => $text,
+		'og:url'          => $url,
+		'og:image'        => $bild,
+		'og:image:width'  => '1200',
+		'og:image:height' => '630',
+		'og:image:alt'    => 'Logo SmartVersum',
+	);
+	foreach ( $og as $name => $wert ) {
+		echo '<meta property="' . esc_attr( $name ) . '" content="' . esc_attr( $wert ) . "\">\n";
+	}
+	echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n";
+
+	$kontakt = array(
+		'telephone' => sv_opt( 'telefon' ),
+		'email'     => sv_opt( 'email' ),
+		'address'   => array(
+			'@type'           => 'PostalAddress',
+			'streetAddress'   => 'Albin-Köbis-Str. 6',
+			'postalCode'      => '51147',
+			'addressLocality' => 'Köln',
+			'addressCountry'  => 'DE',
+		),
+	);
+	$firmen = array();
+	foreach ( sv_firmen() as $firma ) {
+		$firmen[] = array_merge( array(
+			'@type' => 'LocalBusiness',
+			'name'  => $firma['name'],
+			'vatID' => $firma['ust'],
+			'image' => $bild,
+			'url'   => $url,
+		), $kontakt );
+	}
+	$schema = array_merge( array(
+		'@context'    => 'https://schema.org',
+		'@type'       => 'Organization',
+		'name'        => sv_opt( 'titel' ),
+		'slogan'      => sv_opt( 'slogan' ),
+		'description' => $text,
+		'url'         => $url,
+		'logo'        => $assets . 'img/logo.svg',
+	), $kontakt, array( 'subOrganization' => $firmen ) );
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . "</script>\n";
+}
+
+add_action( 'wp_head', function () {
+	if ( is_front_page() ) {
+		sv_meta( home_url( '/' ), get_template_directory_uri() . '/assets/' );
+	}
+}, 5 );
