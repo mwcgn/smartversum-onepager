@@ -1,6 +1,6 @@
 # SmartVersum Onepager
 
-Schlankes WordPress-Theme für die SmartVersum Gruppe. Keine Plugins, keine Cookies, keine externen Dienste.
+Schlankes WordPress-Theme für die SmartVersum Gruppe. Keine Besucher-Cookies, keine externen Dienste.
 
 ```
 theme/smartversum/     WordPress-Theme
@@ -10,6 +10,7 @@ theme/smartversum/     WordPress-Theme
   functions.php        Standardtexte und Customizer-Felder
   template-parts/      impressum.php, datenschutz.php
   assets/              CSS, JS, Schrift, Logo
+plugins/b2b-security/  Security-Plugin (XML-RPC, Benutzernamen, Header)
 docs/                  statische Vorschau für GitHub Pages
 tools/                 Skript, das docs/ aus dem Theme baut
 ```
@@ -32,7 +33,8 @@ php tools/build-preview.php
 
 1. Den Ordner `theme/smartversum` als ZIP packen.
 2. Design > Themes > Theme hinzufügen > Theme hochladen, dann aktivieren.
-3. Sprache der Website auf Deutsch stellen (Einstellungen > Allgemein).
+3. Das Security-Plugin installieren: Ordner `plugins/b2b-security` als ZIP über Plugins > Plugin hochladen, dann aktivieren. Alternativ die Datei `b2b-security.php` nach `wp-content/mu-plugins/` kopieren, dann lässt es sich im Backend nicht abschalten.
+4. Sprache der Website auf Deutsch stellen (Einstellungen > Allgemein).
 
 ## Texte ändern
 
