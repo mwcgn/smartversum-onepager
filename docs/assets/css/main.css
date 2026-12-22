@@ -95,7 +95,7 @@ h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.
 .fenster-kopf h2 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.75rem); line-height: 1.2; }
 .fenster-zu { font: inherit; font-size: 1rem; font-weight: 600; color: var(--rot-text); background: none; border: 1px solid currentColor; border-radius: 3px; padding: .5rem .9rem; cursor: pointer; }
 .fenster-zu:hover { background: var(--rot-text); color: #fff; }
-.fenster-text { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem; font-size: 1.0625rem; overflow-wrap: break-word; hyphens: auto; }
+.fenster-text { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem; font-size: 1.0625rem; overflow-wrap: break-word; hyphens: auto; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; hyphenate-limit-chars: 10 4 4; }
 .fenster-text h3 { font-size: 1.125rem; line-height: 1.35; margin: 2rem 0 .4rem; }
 .fenster-text > :first-child { margin-top: 0; }
 .fenster-text p { margin: 0 0 .8rem; max-width: 42em; }
@@ -107,3 +107,8 @@ h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.
 	.fuss-innen { flex-direction: column; align-items: flex-start; }
 	.fuss nav { margin-left: 0; }
 }
+
+.fenster-text ul { margin: 0 0 .8rem; padding-left: 1.25rem; max-width: 42em; }
+.fenster-text li { margin-bottom: .2rem; }
+.hinweis { border: 2px solid var(--text); border-radius: 3px; padding: 1.1rem 1.25rem .4rem; margin: 2rem 0; }
+.hinweis h3 { margin-top: 0; }
