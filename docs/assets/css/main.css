@@ -1,0 +1,111 @@
+@font-face {
+	font-family: "Hanken Grotesk";
+	src: url("../fonts/hanken-grotesk-latin.woff2") format("woff2");
+	font-weight: 400 800;
+	font-display: swap;
+}
+
+:root {
+	--rot: #f3183d;        /* Logorot, nur für große Flächen und Linien */
+	--rot-text: #c40d2e;   /* dunkler, damit Text und Knöpfe gut lesbar sind */
+	--grau: #989e90;       /* Logograu */
+	--text: #2b2e28;
+	--linie: #d9dcd5;
+	--grund: #fff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+
+body {
+	margin: 0;
+	background: var(--grund);
+	color: var(--text);
+	font: 400 1.125rem/1.6 "Hanken Grotesk", system-ui, sans-serif;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+main { flex: 1; width: 100%; }
+
+.breite { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 4rem); }
+
+a { color: var(--rot-text); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--rot-text); outline-offset: 3px; }
+
+.sprung { position: absolute; left: -999px; }
+.sprung:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 2; }
+
+/* Umzugsbanner */
+.banner { background: var(--rot-text); color: #fff; font-weight: 600; }
+.banner p { margin: 0 auto; padding-block: .8rem; line-height: 1.4; }
+
+/* Kopf */
+.kopf { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.75rem; }
+.kopf-logo img { display: block; width: clamp(150px, 42vw, 232px); height: auto; }
+.kopf-link { font-weight: 600; font-size: 1rem; padding-block: .5rem; }
+
+/* Start */
+.start { padding-block: clamp(3rem, 9vw, 7rem) clamp(3rem, 7vw, 5rem); }
+h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.035em; font-weight: 700; margin: 0; text-wrap: balance; }
+.slogan { font-size: clamp(1.3rem, 3.4vw, 2.25rem); line-height: 1.25; margin: 1.1rem 0 0; color: #62675b; }
+
+/* Skala wie am Heizkostenverteiler, der rote Strich ist der Ablesewert */
+.skala {
+	position: relative;
+	height: 28px;
+	margin: clamp(2.5rem, 6vw, 4.5rem) 0 1.75rem;
+	background:
+		repeating-linear-gradient(90deg, var(--grau) 0 1px, transparent 1px 60px) left bottom / 100% 20px no-repeat,
+		repeating-linear-gradient(90deg, var(--grau) 0 1px, transparent 1px 12px) left bottom / 100% 10px no-repeat;
+}
+.skala::after { content: ""; position: absolute; left: 180px; bottom: 0; width: 4px; height: 28px; margin-left: -1.5px; background: var(--rot); }
+.info { margin: 0; max-width: 36em; }
+
+/* Abschnitte */
+.abschnitt { display: grid; grid-template-columns: minmax(12rem, 1fr) 2.4fr; gap: 1rem 2rem; padding-block: clamp(2rem, 4.5vw, 3.25rem); position: relative; }
+.abschnitt::before { content: ""; position: absolute; top: 0; left: clamp(1.25rem, 5vw, 4rem); right: clamp(1.25rem, 5vw, 4rem); border-top: 1px solid var(--linie); }
+.abschnitt h2 { font-size: 1.375rem; line-height: 1.3; font-weight: 700; margin: 0; }
+.abschnitt p { margin: 0; max-width: 36em; }
+.abschnitt .gross { font-size: clamp(1.25rem, 2.3vw, 1.6rem); line-height: 1.45; max-width: 30em; }
+.kontakt { display: flex; flex-wrap: wrap; gap: 1rem 4rem; }
+.kontakt address { font-style: normal; }
+.kontakt a { display: inline-block; padding-block: .15rem; }
+
+.knopf { display: inline-block; margin-top: 1.25rem; background: var(--rot-text); color: #fff; font-weight: 600; text-decoration: none; padding: .85rem 1.4rem; border-radius: 3px; }
+.knopf:hover { background: #9e0a25; }
+
+.seite { padding-block: 3rem 5rem; }
+.seite h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; }
+
+/* Fuß */
+.fuss { background: var(--text); color: #fff; margin-top: clamp(2rem, 5vw, 4rem); font-size: 1rem; }
+.fuss-innen { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; padding-block: 2rem; }
+.fuss img { display: block; }
+.fuss nav { display: flex; gap: 1.75rem; margin-left: auto; }
+.fuss a { color: #fff; padding-block: .6rem; }
+.fuss :focus-visible { outline-color: #fff; }
+.fuss p { margin: 0; color: #cfd2ca; }
+
+/* Fenster für Impressum und Datenschutz */
+.fenster { width: min(54rem, 100% - 2rem); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 4px; color: var(--text); overflow: auto; overscroll-behavior: contain; }
+.fenster::backdrop { background: rgb(43 46 40 / .65); }
+.fenster-kopf { position: sticky; top: 0; background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1.25rem, 4vw, 2.5rem); border-bottom: 1px solid var(--linie); }
+.fenster-kopf h2 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.75rem); line-height: 1.2; }
+.fenster-zu { font: inherit; font-size: 1rem; font-weight: 600; color: var(--rot-text); background: none; border: 1px solid currentColor; border-radius: 3px; padding: .5rem .9rem; cursor: pointer; }
+.fenster-zu:hover { background: var(--rot-text); color: #fff; }
+.fenster-text { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem; font-size: 1.0625rem; overflow-wrap: break-word; hyphens: auto; }
+.fenster-text h3 { font-size: 1.125rem; line-height: 1.35; margin: 2rem 0 .4rem; }
+.fenster-text > :first-child { margin-top: 0; }
+.fenster-text p { margin: 0 0 .8rem; max-width: 42em; }
+.firmen { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 2.5rem; }
+
+@media (max-width: 46rem) {
+	body { font-size: 1.0625rem; }
+	.abschnitt { grid-template-columns: 1fr; gap: .75rem; }
+	.fuss-innen { flex-direction: column; align-items: flex-start; }
+	.fuss nav { margin-left: 0; }
+}
