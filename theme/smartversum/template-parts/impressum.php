@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <div class="fenster-kopf">
 	<h2 id="impressum-titel">Impressum</h2>
 	<button type="button" class="fenster-zu">Schließen</button>

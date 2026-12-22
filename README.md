@@ -43,3 +43,9 @@ Impressum und Datenschutz stehen in `template-parts/`.
 ## Schrift
 
 Hanken Grotesk, SIL Open Font License 1.1, lokal eingebunden.
+
+## Sicherheit
+
+- Das Theme enthält keine Zugangsdaten. Kommen später API-Schlüssel oder SMTP-Daten dazu, gehören sie als Konstanten in die `wp-config.php` auf dem Server, nie ins Theme oder in dieses Repository.
+- Es gibt kein Formular, keinen Datei-Upload und keinen Mail-Versand durch das Theme. WordPress selbst verschickt aber System-Mails, etwa zum Zurücksetzen des Passworts. Dafür SMTP einrichten.
+- Kommt ein Formular dazu: Dateitypen begrenzen (z. B. PDF und DOCX), serverseitig prüfen, Honeypot als Spam-Schutz.

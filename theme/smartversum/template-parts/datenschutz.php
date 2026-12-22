@@ -4,6 +4,7 @@
  * Passt zum technischen Stand des Onepagers: kein Formular, keine Cookies, keine externen Dienste.
  * Bei neuen Plugins, Formularen oder Statistik-Tools anpassen. Vor dem Livegang rechtlich prüfen lassen.
  */
+defined( 'ABSPATH' ) || exit;
 ?>
 <div class="fenster-kopf">
 	<h2 id="datenschutz-titel">Datenschutzerklärung</h2>

@@ -2,3 +2,15 @@
 Thumbs.db
 *.zip
 node_modules/
+
+# Zugangsdaten und Datenbank-Exporte gehören nie ins Repository
+.env
+.env.*
+!.env.example
+wp-config.php
+wp-config-*.php
+*.pem
+*.key
+*.sql
+*.sql.gz
+*.log

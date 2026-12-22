@@ -1,5 +1,7 @@
 <?php
 // Einfache Ansicht für alle weiteren Seiten, falls später welche angelegt werden.
+defined( 'ABSPATH' ) || exit;
+
 get_header();
 ?>
 <main id="inhalt" class="seite breite">

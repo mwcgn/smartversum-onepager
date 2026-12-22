@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <footer class="fuss">
 	<div class="breite fuss-innen">
 		<img src="<?php echo esc_url( sv_asset( 'img/logo-weiss.svg' ) ); ?>" width="185" height="20" alt="SmartVersum">
