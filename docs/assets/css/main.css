@@ -12,6 +12,30 @@
 	--text: #2b2e28;
 	--linie: #d9dcd5;
 	--grund: #fff;
+	--flaeche: #fff;       /* Fenster für Impressum und Datenschutz */
+	--leise: #62675b;      /* Slogan */
+	--knopf: #c40d2e;      /* Banner und Knöpfe, Schrift darauf ist weiß */
+	--knopf-aktiv: #9e0a25;
+	--fuss: #2b2e28;
+	--abdunkeln: rgb(43 46 40 / .65);
+	color-scheme: light dark;
+}
+
+/* Dunkle Fassung, folgt der Einstellung des Geräts */
+@media (prefers-color-scheme: dark) {
+	:root {
+		--rot: #ff3b5c;
+		--rot-text: #ff8496;
+		--grau: #8b9183;
+		--text: #eceee8;
+		--linie: #41453d;
+		--grund: #1b1d19;
+		--flaeche: #252822;
+		--leise: #b3b8ab;
+		--knopf-aktiv: #dc1b3f;
+		--fuss: #11120f;
+		--abdunkeln: rgb(0 0 0 / .7);
+	}
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -37,10 +61,10 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--rot-text); outline-offset: 3px; }
 
 .sprung { position: absolute; left: -999px; }
-.sprung:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 2; }
+.sprung:focus { left: 1rem; top: 1rem; background: var(--grund); padding: .5rem 1rem; z-index: 2; }
 
 /* Umzugsbanner */
-.banner { background: var(--rot-text); color: #fff; font-weight: 600; }
+.banner { background: var(--knopf); color: #fff; font-weight: 600; }
 .banner p { margin: 0 auto; text-align: center; text-wrap: balance; padding-block: .8rem; line-height: 1.4; }
 
 /* Kopf */
@@ -51,7 +75,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* Start */
 .start { padding-block: clamp(3rem, 9vw, 7rem) clamp(3rem, 7vw, 5rem); }
 h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.035em; font-weight: 700; margin: 0; text-wrap: balance; }
-.slogan { font-size: clamp(1.45rem, 3.4vw, 2.25rem); line-height: 1.25; margin: 1.1rem 0 0; color: #62675b; }
+.slogan { font-size: clamp(1.45rem, 3.4vw, 2.25rem); line-height: 1.25; margin: 1.1rem 0 0; color: var(--leise); }
 
 /* Skala wie am Heizkostenverteiler, der rote Strich ist der Ablesewert */
 .skala {
@@ -73,14 +97,14 @@ h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.
 .kontakt { display: flex; flex-wrap: wrap; gap: 1rem 4rem; }
 .kontakt address { font-style: normal; }
 
-.knopf { display: inline-block; margin-top: 1.25rem; background: var(--rot-text); color: #fff; font-weight: 600; text-decoration: none; padding: .85rem 1.4rem; border-radius: 3px; }
-.knopf:hover { background: #9e0a25; }
+.knopf { display: inline-block; margin-top: 1.25rem; background: var(--knopf); color: #fff; font-weight: 600; text-decoration: none; padding: .85rem 1.4rem; border-radius: 3px; }
+.knopf:hover { background: var(--knopf-aktiv); }
 
 .seite { padding-block: 3rem 5rem; }
 .seite h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; }
 
 /* Fuß */
-.fuss { background: var(--text); color: #fff; margin-top: clamp(2rem, 5vw, 4rem); font-size: 1rem; }
+.fuss { background: var(--fuss); color: #fff; margin-top: clamp(2rem, 5vw, 4rem); font-size: 1rem; }
 .fuss-innen { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; padding-block: 2rem; }
 .fuss img { display: block; }
 .fuss nav { display: flex; gap: 1.75rem; margin-left: auto; }
@@ -89,12 +113,12 @@ h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.
 .fuss p { margin: 0; color: #cfd2ca; }
 
 /* Fenster für Impressum und Datenschutz */
-.fenster { width: min(54rem, 100% - 2rem); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 4px; color: var(--text); overflow: auto; overscroll-behavior: contain; }
-.fenster::backdrop { background: rgb(43 46 40 / .65); }
-.fenster-kopf { position: sticky; top: 0; background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1.25rem, 4vw, 2.5rem); border-bottom: 1px solid var(--linie); }
+.fenster { width: min(54rem, 100% - 2rem); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 4px; background: var(--flaeche); color: var(--text); overflow: auto; overscroll-behavior: contain; }
+.fenster::backdrop { background: var(--abdunkeln); }
+.fenster-kopf { position: sticky; top: 0; background: var(--flaeche); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1.25rem, 4vw, 2.5rem); border-bottom: 1px solid var(--linie); }
 .fenster-kopf h2 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.75rem); line-height: 1.2; }
 .fenster-zu { font: inherit; font-size: 1rem; font-weight: 600; color: var(--rot-text); background: none; border: 1px solid currentColor; border-radius: 3px; padding: .5rem .9rem; cursor: pointer; }
-.fenster-zu:hover { background: var(--rot-text); color: #fff; }
+.fenster-zu:hover { background: var(--knopf); border-color: var(--knopf); color: #fff; }
 .fenster-text { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem; font-size: 1.0625rem; overflow-wrap: break-word; hyphens: auto; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; hyphenate-limit-chars: 10 4 4; }
 .fenster-text h3 { font-size: 1.125rem; line-height: 1.35; margin: 2rem 0 .4rem; }
 .fenster-text > :first-child { margin-top: 0; }

@@ -42,6 +42,10 @@ Design > Customizer > „SmartVersum Inhalte“: Umzugsbanner (Text, an/aus), Ü
 
 Impressum und Datenschutz stehen in `template-parts/`.
 
+## Dark Mode
+
+Die Seite folgt automatisch der Geräteeinstellung. Beide Farbsätze stehen oben in `assets/css/main.css`.
+
 ## Schrift
 
 Hanken Grotesk, SIL Open Font License 1.1, lokal eingebunden.

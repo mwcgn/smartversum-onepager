@@ -28,7 +28,7 @@ function wp_head() {
 	sv_meta( VORSCHAU, VORSCHAU . 'assets/' );
 	echo '<title>' . esc_html( sv_opt( 'titel' ) . ' – ' . sv_opt( 'slogan' ) ) . "</title>\n";
 	echo "\t<meta name=\"robots\" content=\"noindex, nofollow\">\n";
-	echo "\t<link rel=\"stylesheet\" href=\"./assets/css/main.css?v=1.2.2\">\n";
+	echo "\t<link rel=\"stylesheet\" href=\"./assets/css/main.css?v=1.3.0\">\n";
 }
 function wp_footer() { echo "<script src=\"./assets/js/main.js\"></script>\n"; }
 function get_header() { require THEME . '/header.php'; }
