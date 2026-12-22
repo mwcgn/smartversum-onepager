@@ -2,7 +2,7 @@
 /**
  * Baut aus dem WordPress-Theme die statische Vorschau in /docs (für GitHub Pages).
  * Aufruf:                 php tools/build-preview.php
- * Mit Link zum Portal:    php tools/build-preview.php https://portal.example.de
+ * Mit anderem Portal-Link: php tools/build-preview.php https://portal.example.de
  */
 define( 'ABSPATH', __DIR__ );
 define( 'THEME', dirname( __DIR__ ) . '/theme/smartversum' );
@@ -25,7 +25,7 @@ function wp_body_open() {}
 function wp_head() {
 	echo '<title>' . esc_html( sv_opt( 'titel' ) . ' – ' . sv_opt( 'slogan' ) ) . "</title>\n";
 	echo "\t<meta name=\"robots\" content=\"noindex, nofollow\">\n";
-	echo "\t<link rel=\"stylesheet\" href=\"./assets/css/main.css\">\n";
+	echo "\t<link rel=\"stylesheet\" href=\"./assets/css/main.css?v=1.0.1\">\n";
 }
 function wp_footer() { echo "<script src=\"./assets/js/main.js\"></script>\n"; }
 function get_header() { require THEME . '/header.php'; }

@@ -26,7 +26,6 @@ Nach Änderungen am Theme neu bauen:
 
 ```
 php tools/build-preview.php
-php tools/build-preview.php https://adresse-des-kundenportals
 ```
 
 ## Installation in WordPress
@@ -37,7 +36,7 @@ php tools/build-preview.php https://adresse-des-kundenportals
 
 ## Texte ändern
 
-Design > Customizer > „SmartVersum Inhalte“: Umzugsbanner (Text, an/aus), Überschrift, Slogan, Hinweis zur neuen Website, Unternehmenstext, Adresse des Kundenportals, Telefon und E-Mail. Sobald die Portaladresse eingetragen ist, erscheinen der Knopf und der Link im Kopf.
+Design > Customizer > „SmartVersum Inhalte“: Umzugsbanner (Text, an/aus), Überschrift, Slogan, Hinweis zur neuen Website, Unternehmenstext, Adresse des Kundenportals, Telefon und E-Mail. Ist die Portaladresse leer, verschwinden der Knopf und der Link im Kopf.
 
 Impressum und Datenschutz stehen in `template-parts/`.
 

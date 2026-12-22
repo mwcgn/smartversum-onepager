@@ -12,7 +12,7 @@
 
 	<section class="abschnitt breite" id="unternehmen">
 		<h2>Unternehmen</h2>
-		<p class="gross"><?php echo esc_html( sv_opt( 'unternehmen' ) ); ?></p>
+		<p><?php echo esc_html( sv_opt( 'unternehmen' ) ); ?></p>
 	</section>
 
 	<section class="abschnitt breite" id="kosten-melden">
