@@ -16,13 +16,20 @@
 	--knopf-aktiv: #c40d2e;
 	--fuss: #2b2e28;
 	--abdunkeln: rgb(43 46 40 / .65);
+
+	/* Schriftgrößen: vier Stufen, nur Banner und Überschriften gehen darüber hinaus */
+	--schrift-s: 1rem;
+	--schrift-m: 1.125rem;
+	--schrift-l: 1.25rem;
+	--schrift-xl: 1.375rem;
+	--radius: 3px;
 	color-scheme: light dark;
 }
 
 /* Dunkle Fassung, folgt der Einstellung des Geräts */
 @media (prefers-color-scheme: dark) {
 	:root {
-		--rot-text: #ff4a66;   /* heller, damit Links auf Dunkel lesbar sind */
+		--rot-text: #fb575e;   /* heller für dunklen Grund, gleicher Farbton wie das Logorot */
 		--text: #eceee8;
 		--linie: #41453d;
 		--grund: #1b1d19;
@@ -41,8 +48,9 @@ body {
 	margin: 0;
 	background: var(--grund);
 	color: var(--text);
-	font: 400 1.125rem/1.6 "Hanken Grotesk", system-ui, sans-serif;
+	font: 400 var(--schrift-m)/1.6 "Hanken Grotesk", system-ui, sans-serif;
 	min-height: 100vh;
+	min-height: 100svh;
 	display: flex;
 	flex-direction: column;
 }
@@ -59,7 +67,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Umzugsbanner */
 /* Schriftgröße ist Kundenwunsch. Weiß auf Logorot braucht mindestens 24px oder fett ab 18,7px. */
-.banner { background: var(--rot); color: #fff; font-weight: 600; font-size: 1.5em; }
+.banner { background: var(--rot); color: #fff; font-weight: 600; font-size: 1.6875rem; }
 .banner p { margin: 0 auto; text-align: center; text-wrap: balance; padding-block: 1rem; line-height: 1.3; }
 .ganz { white-space: nowrap; }
 
@@ -67,7 +75,7 @@ a:hover { text-decoration-thickness: 2px; }
 .kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.75rem; }
 /* Logo mit Slogan, in Kopf und Fuß gleich groß */
 .kopf-logo img, .fuss-logo { display: block; width: 320px; max-width: 100%; height: auto; }
-.kopf-link { font-weight: 600; font-size: 1rem; padding-block: .5rem; }
+.kopf-link { font-weight: 600; font-size: var(--schrift-s); padding-block: .5rem; }
 
 /* Start */
 .start { padding-block: clamp(1.25rem, 2vw, 1.75rem) clamp(3rem, 7vw, 5rem); }
@@ -83,13 +91,13 @@ h1 { font-size: clamp(2rem, 9.6vw, 5.5rem); line-height: 1.05; letter-spacing: -
 		repeating-linear-gradient(90deg, var(--grau) 0 1px, transparent 1px 12px) left bottom / 100% 10px no-repeat;
 }
 .skala::after { content: ""; position: absolute; left: 180px; bottom: 0; width: 4px; height: 28px; margin-left: -1.5px; background: var(--rot); }
-.info { margin: 0; max-width: 27em; font-size: clamp(1.4rem, 2.5vw, 1.75rem); line-height: 1.35; font-weight: 600; text-wrap: pretty; }
+.info { margin: 0; max-width: 27em; font-size: clamp(var(--schrift-xl), 2.5vw, 1.75rem); line-height: 1.35; font-weight: 600; text-wrap: pretty; }
 
 /* Abschnitte */
 .abschnitt { display: grid; grid-template-columns: minmax(12rem, 1fr) 2.4fr; gap: 1rem 2rem; align-items: baseline; padding-block: clamp(2rem, 4.5vw, 3.25rem); position: relative; }
 .abschnitt::before { content: ""; position: absolute; top: 0; left: clamp(1.25rem, 5vw, 4rem); right: clamp(1.25rem, 5vw, 4rem); border-top: 1px solid var(--linie); }
-.abschnitt h2 { font-size: 1.375rem; line-height: 1.3; font-weight: 700; margin: 0; }
-.abschnitt p, .abschnitt address { margin: 0; max-width: 34em; font-size: 1.25rem; line-height: 1.5; }
+.abschnitt h2 { font-size: var(--schrift-xl); line-height: 1.3; font-weight: 700; margin: 0; }
+.abschnitt p, .abschnitt address { margin: 0; max-width: 34em; font-size: var(--schrift-l); line-height: 1.5; }
 .abschnitt p { text-wrap: pretty; }
 .kontakt { display: flex; flex-wrap: wrap; gap: 1rem 4rem; }
 .kontakt address { font-style: normal; }
@@ -98,7 +106,7 @@ h1 { font-size: clamp(2rem, 9.6vw, 5.5rem); line-height: 1.05; letter-spacing: -
 	.kontakt p { margin-block: -.45rem; }
 }
 
-.knopf { display: inline-block; margin-top: 1.25rem; background: var(--rot); color: #fff; font-size: 1.1875rem; font-weight: 700; text-decoration: none; padding: .8rem 1.4rem; border-radius: 3px; transition: background-color .15s ease-out; }
+.knopf { display: inline-block; margin-top: 1.25rem; background: var(--rot); color: #fff; font-size: var(--schrift-l); font-weight: 700; text-decoration: none; padding: .75rem 1.4rem; border-radius: var(--radius); transition: background-color .15s ease-out; }
 .knopf:hover { background: var(--knopf-aktiv); }
 .knopf:active, .fenster-zu:active { transform: translateY(1px); }
 
@@ -106,7 +114,7 @@ h1 { font-size: clamp(2rem, 9.6vw, 5.5rem); line-height: 1.05; letter-spacing: -
 .seite h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; }
 
 /* Fuß */
-.fuss { background: var(--fuss); color: #fff; margin-top: clamp(2rem, 5vw, 4rem); font-size: 1rem; }
+.fuss { background: var(--fuss); color: #fff; margin-top: clamp(2rem, 5vw, 4rem); font-size: var(--schrift-s); }
 .fuss-innen { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; padding-block: 2rem; }
 .fuss nav { display: flex; gap: 1.75rem; margin-left: auto; }
 .fuss a { color: #fff; padding-block: .6rem; }
@@ -114,7 +122,7 @@ h1 { font-size: clamp(2rem, 9.6vw, 5.5rem); line-height: 1.05; letter-spacing: -
 .fuss p { margin: 0; color: #cfd2ca; }
 
 /* Fenster für Impressum und Datenschutz */
-.fenster { width: min(54rem, 100% - 2rem); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 4px; background: var(--flaeche); color: var(--text); overflow: auto; overscroll-behavior: contain; }
+.fenster { width: min(54rem, 100% - 2rem); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: var(--radius); background: var(--flaeche); color: var(--text); overflow: auto; overscroll-behavior: contain; }
 .fenster::backdrop { background: var(--abdunkeln); }
 @media (prefers-reduced-motion: no-preference) {
 	.fenster[open] { animation: fenster-auf .22s cubic-bezier(.2, .8, .2, 1); }
@@ -123,11 +131,11 @@ h1 { font-size: clamp(2rem, 9.6vw, 5.5rem); line-height: 1.05; letter-spacing: -
 @keyframes fenster-auf { from { opacity: 0; transform: translateY(12px); } }
 @keyframes einblenden { from { opacity: 0; } }
 .fenster-kopf { position: sticky; top: 0; background: var(--flaeche); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1.25rem, 4vw, 2.5rem); border-bottom: 1px solid var(--linie); }
-.fenster-kopf h2 { min-width: 0; margin: 0; font-size: clamp(1.25rem, 4vw, 1.75rem); line-height: 1.2; }
-.fenster-zu { flex: none; font: inherit; font-size: 1rem; font-weight: 600; color: var(--rot-text); background: none; border: 1px solid currentColor; border-radius: 3px; padding: .5rem .9rem; min-height: 2.75rem; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
+.fenster-kopf h2 { min-width: 0; margin: 0; font-size: clamp(var(--schrift-l), 4vw, 1.75rem); line-height: 1.2; }
+.fenster-zu { flex: none; font: inherit; font-size: var(--schrift-s); font-weight: 600; color: var(--rot-text); background: none; border: 1px solid currentColor; border-radius: var(--radius); padding: .5rem .9rem; min-height: 2.75rem; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
 .fenster-zu:hover { background: var(--knopf-aktiv); border-color: var(--knopf-aktiv); color: #fff; }
-.fenster-text { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem; font-size: 1.0625rem; overflow-wrap: break-word; hyphens: auto; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; hyphenate-limit-chars: 10 4 4; }
-.fenster-text h3 { font-size: 1.125rem; line-height: 1.35; margin: 2rem 0 .4rem; }
+.fenster-text { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem; font-size: var(--schrift-m); overflow-wrap: break-word; hyphens: auto; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; hyphenate-limit-chars: 10 4 4; }
+.fenster-text h3 { font-size: var(--schrift-l); line-height: 1.35; margin: 2rem 0 .4rem; }
 .fenster-text > :first-child { margin-top: 0; }
 .fenster-text p { margin: 0 0 .8rem; max-width: 42em; }
 .firmen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 2rem 2.5rem; margin-top: 2rem; }
@@ -135,7 +143,7 @@ h1 { font-size: clamp(2rem, 9.6vw, 5.5rem); line-height: 1.05; letter-spacing: -
 .firmen p:last-child { margin-bottom: 0; }
 
 @media (max-width: 46rem) {
-	body { font-size: 1.0625rem; }
+	.banner { font-size: 1.6rem; }
 	.satz { display: inline-block; }
 	.abschnitt { grid-template-columns: 1fr; gap: .75rem; }
 	.fuss-innen { flex-direction: column; align-items: flex-start; }
@@ -146,11 +154,13 @@ h1 { font-size: clamp(2rem, 9.6vw, 5.5rem); line-height: 1.05; letter-spacing: -
 @media (max-width: 31rem) {
 	.kopf { row-gap: .5rem; padding-bottom: .5rem; }
 	.fenster-kopf { gap: .75rem; }
-	.fenster-kopf h2 { font-size: 1.125rem; }
+	.fenster-kopf h2 { font-size: var(--schrift-m); }
+	.fenster-text { font-size: var(--schrift-s); }
+	.fenster-text h3 { font-size: var(--schrift-m); }
 	.fenster-zu { padding-inline: .7rem; }
 }
 
 .fenster-text ul { margin: 0 0 .8rem; padding-left: 1.25rem; max-width: 42em; }
 .fenster-text li { margin-bottom: .2rem; }
-.hinweis { border: 2px solid var(--text); border-radius: 3px; padding: 1.1rem 1.25rem .4rem; margin: 2rem 0; }
+.hinweis { border: 2px solid var(--text); border-radius: var(--radius); padding: 1.1rem 1.25rem .4rem; margin: 2rem 0; }
 .hinweis h3 { margin-top: 0; }

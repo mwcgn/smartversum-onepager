@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="color-scheme" content="light dark">
 	<meta name="theme-color" content="#f3183d">
-	<meta name="description" content="Messdienstleister aus Köln für die Heizkosten- und Nebenkostenabrechnung.">
+	<meta name="description" content="<?php echo esc_attr( sv_opt( 'seo_text' ) ); ?>">
 	<link rel="preload" href="<?php echo esc_url( sv_asset( 'fonts/hanken-grotesk-latin.woff2' ) ); ?>" as="font" type="font/woff2" crossorigin>
 	<?php if ( ! has_site_icon() ) : // Ein Website-Icon aus dem Customizer hat Vorrang. ?>
 	<link rel="icon" href="<?php echo esc_url( sv_asset( 'img/favicon.svg' ) ); ?>" type="image/svg+xml">

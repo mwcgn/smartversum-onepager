@@ -30,7 +30,7 @@ function wp_body_open() {}
 function wp_json_encode( $d, $f = 0 ) { return json_encode( $d, $f ); }
 function wp_head() {
 	sv_meta( VORSCHAU, VORSCHAU . 'assets/' );
-	echo '<title>' . esc_html( sv_opt( 'titel' ) . ' – ' . sv_opt( 'slogan' ) ) . "</title>\n";
+	echo '<title>' . esc_html( sv_opt( 'seo_titel' ) ) . "</title>\n";
 	echo "\t<meta name=\"robots\" content=\"noindex, nofollow\">\n";
 	echo "\t<link rel=\"stylesheet\" href=\"./assets/css/main.css?v=" . VERSION . "\">\n";
 }

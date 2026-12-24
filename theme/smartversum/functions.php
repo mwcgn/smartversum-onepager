@@ -14,6 +14,8 @@ function sv_defaults() {
 		'headline'      => 'Ihr Messdienstleister aus Köln',
 		'titel'         => 'SmartVersum Gruppe',
 		'slogan'        => 'Die smarte Energietransparenz',
+		'seo_titel'     => 'Messdienstleister in Köln | SmartVersum Gruppe',
+		'seo_text'      => 'SmartVersum ist Ihr Messdienstleister aus Köln: Heizkosten- und Nebenkostenabrechnung mit über 35 Jahren Erfahrung. Kontakt und Kundenportal.',
 		'website_info'  => 'Unsere neue Website ist in Arbeit. Bis dahin finden Sie hier die wichtigsten Angaben zu uns.',
 		'unternehmen'   => 'Wir sind ein Messdienstleister aus Köln. Unser Team arbeitet seit über 35 Jahren im Messdienstgeschäft zur Erstellung der Heizkosten- & Nebenkostenabrechnung Ihrer – verwalteten – Immobilie.',
 		'portal_url'    => 'https://smartversum-koeln.eras-online.de/Identity/Account/Login',
@@ -83,7 +85,7 @@ add_filter( 'comments_open', '__return_false', 20 );
 add_filter( 'pings_open', '__return_false', 20 );
 
 add_filter( 'pre_get_document_title', function ( $title ) {
-	return is_front_page() ? sv_opt( 'titel' ) . ' – ' . sv_opt( 'slogan' ) : $title;
+	return is_front_page() ? sv_opt( 'seo_titel' ) : $title;
 } );
 
 function sv_checkbox( $value ) {
@@ -100,8 +102,10 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		'banner_an'    => array( 'Umzugsbanner anzeigen', 'checkbox', 'sv_checkbox' ),
 		'banner_text'  => array( 'Text im Umzugsbanner', 'textarea', 'sanitize_textarea_field' ),
 		'headline'     => array( 'Überschrift', 'text', 'sanitize_text_field' ),
-		'titel'        => array( 'Name (Browser-Tab, Suchmaschinen, geteilte Links)', 'text', 'sanitize_text_field' ),
-		'slogan'       => array( 'Slogan (Browser-Tab, Suchmaschinen, geteilte Links)', 'text', 'sanitize_text_field' ),
+		'titel'        => array( 'Firmenname (für Suchmaschinen und geteilte Links)', 'text', 'sanitize_text_field' ),
+		'slogan'       => array( 'Slogan (für Suchmaschinen)', 'text', 'sanitize_text_field' ),
+		'seo_titel'    => array( 'Seitentitel (Browser-Tab, Google, geteilte Links)', 'text', 'sanitize_text_field' ),
+		'seo_text'     => array( 'Beschreibung (Google, geteilte Links), höchstens 155 Zeichen', 'textarea', 'sanitize_textarea_field' ),
 		'website_info' => array( 'Hinweis zur neuen Website (leer = ausgeblendet)', 'textarea', 'sanitize_textarea_field' ),
 		'unternehmen'  => array( 'Text Unternehmen', 'textarea', 'sanitize_textarea_field' ),
 		'portal_url'   => array( 'Adresse des Kundenportals (mit https://)', 'url', 'esc_url_raw' ),
@@ -133,8 +137,6 @@ function sv_firmen() {
 
 /** Canonical, OpenGraph und Schema.org für die Startseite. */
 function sv_meta( $url, $assets ) {
-	$titel = sv_opt( 'titel' ) . ' – ' . sv_opt( 'slogan' );
-	$text  = sv_opt( 'unternehmen' );
 	$bild  = $assets . 'img/vorschaubild.png';
 
 	echo '<link rel="canonical" href="' . esc_url( $url ) . "\">\n";
@@ -142,13 +144,13 @@ function sv_meta( $url, $assets ) {
 		'og:type'         => 'website',
 		'og:locale'       => 'de_DE',
 		'og:site_name'    => sv_opt( 'titel' ),
-		'og:title'        => $titel,
-		'og:description'  => $text,
+		'og:title'        => sv_opt( 'seo_titel' ),
+		'og:description'  => sv_opt( 'seo_text' ),
 		'og:url'          => $url,
 		'og:image'        => $bild,
 		'og:image:width'  => '1200',
 		'og:image:height' => '630',
-		'og:image:alt'    => 'Logo SmartVersum',
+		'og:image:alt'    => 'SmartVersum, Ihr Messdienstleister aus Köln',
 	);
 	foreach ( $og as $name => $wert ) {
 		echo '<meta property="' . esc_attr( $name ) . '" content="' . esc_attr( $wert ) . "\">\n";
@@ -181,7 +183,7 @@ function sv_meta( $url, $assets ) {
 		'@type'       => 'Organization',
 		'name'        => sv_opt( 'titel' ),
 		'slogan'      => sv_opt( 'slogan' ),
-		'description' => $text,
+		'description' => sv_opt( 'unternehmen' ),
 		'url'         => $url,
 		'logo'        => $assets . 'img/logo.svg',
 	), $kontakt, array( 'subOrganization' => $firmen ) );
