@@ -15,7 +15,7 @@ function sv_defaults() {
 		'titel'         => 'SmartVersum Gruppe',
 		'slogan'        => 'Die smarte Energietransparenz',
 		'website_info'  => 'Unsere neue Website ist in Arbeit. Bis dahin finden Sie hier die wichtigsten Angaben zu uns.',
-		'unternehmen'   => 'Seit über 35 Jahren erstellt unser Team Heizkosten- und Nebenkostenabrechnungen für Hausverwaltungen und Eigentümer.',
+		'unternehmen'   => 'Wir sind ein Messdienstleister aus Köln. Unser Team arbeitet seit über 35 Jahren im Messdienstgeschäft zur Erstellung der Heizkosten- & Nebenkostenabrechnung Ihrer - verwalteten - Immobilie.',
 		'portal_url'    => 'https://smartversum-koeln.eras-online.de/Identity/Account/Login',
 		'telefon'       => '+49 2203 20215-0',
 		'email'         => 'info@smartversum.de',
