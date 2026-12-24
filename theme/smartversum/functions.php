@@ -15,7 +15,7 @@ function sv_defaults() {
 		'titel'         => 'SmartVersum Gruppe',
 		'slogan'        => 'Die smarte Energietransparenz',
 		'website_info'  => 'Unsere neue Website ist in Arbeit. Bis dahin finden Sie hier die wichtigsten Angaben zu uns.',
-		'unternehmen'   => 'Wir sind ein Messdienstleister aus Köln. Unser Team arbeitet seit über 35 Jahren im Messdienstgeschäft zur Erstellung der Heizkosten- & Nebenkostenabrechnung Ihrer - verwalteten - Immobilie.',
+		'unternehmen'   => 'Wir sind ein Messdienstleister aus Köln. Unser Team arbeitet seit über 35 Jahren im Messdienstgeschäft zur Erstellung der Heizkosten- & Nebenkostenabrechnung Ihrer – verwalteten – Immobilie.',
 		'portal_url'    => 'https://smartversum-koeln.eras-online.de/Identity/Account/Login',
 		'telefon'       => '+49 2203 20215-0',
 		'email'         => 'info@smartversum.de',
@@ -27,9 +27,13 @@ function sv_opt( $key ) {
 	return get_theme_mod( 'sv_' . $key, $defaults[ $key ] );
 }
 
-/** Text ausgeben, ohne Zahlen von ihrem Bezug zu trennen („35 Jahren“, „Str. 6“, „51147 Köln“). */
+/**
+ * Text ausgeben, ohne Zahlen von ihrem Bezug zu trennen („35 Jahren“, „Str. 6“, „51147 Köln“).
+ * Gedankenstriche um ein einzelnes Wort bleiben am Wort („– verwalteten –“).
+ */
 function sv_text( $text ) {
-	return preg_replace( '/(?<=\d) (?=\p{Lu})|(?<=\.) (?=\d)/u', "\u{00A0}", esc_html( $text ) );
+	$text = preg_replace( '/– \S+ –/u', '<span class="ganz">$0</span>', esc_html( $text ) );
+	return preg_replace( '/(?<=\d) (?=\p{Lu})|(?<=\.) (?=\d)/u', "\u{00A0}", $text );
 }
 
 /** Banner: jeder Satz ist ein eigener Block und beginnt bei Platzmangel in einer neuen Zeile. */
