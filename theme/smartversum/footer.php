@@ -1,7 +1,7 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
 <footer class="fuss">
 	<div class="breite fuss-innen">
-		<img src="<?php echo esc_url( sv_asset( 'img/logo-weiss.svg' ) ); ?>" width="185" height="20" alt="SmartVersum">
+		<img class="fuss-logo" src="<?php echo esc_url( sv_asset( 'img/logo-auf-dunkel.svg' ) ); ?>" width="320" height="49" alt="SmartVersum – Die smarte Energietransparenz">
 		<nav aria-label="Rechtliches">
 			<a href="#impressum" data-fenster="impressum">Impressum</a>
 			<a href="#datenschutz" data-fenster="datenschutz">Datenschutz</a>

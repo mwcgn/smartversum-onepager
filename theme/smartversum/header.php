@@ -17,15 +17,15 @@
 
 <?php if ( sv_opt( 'banner_an' ) && sv_opt( 'banner_text' ) ) : ?>
 <aside class="banner" aria-label="Hinweis zum Umzug">
-	<p class="breite"><?php echo esc_html( sv_opt( 'banner_text' ) ); ?></p>
+	<p class="breite"><?php echo preg_replace( '/\S+-\S+/u', '<span class="ganz">$0</span>', esc_html( sv_opt( 'banner_text' ) ) ); // Straßennamen nicht am Bindestrich trennen ?></p>
 </aside>
 <?php endif; ?>
 
 <header class="kopf breite">
 	<a class="kopf-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 		<picture>
-			<source srcset="<?php echo esc_url( sv_asset( 'img/logo-weiss.svg' ) ); ?>" media="(prefers-color-scheme: dark)">
-			<img src="<?php echo esc_url( sv_asset( 'img/logo.svg' ) ); ?>" width="232" height="25" alt="SmartVersum, zur Startseite">
+			<source srcset="<?php echo esc_url( sv_asset( 'img/logo-auf-dunkel.svg' ) ); ?>" media="(prefers-color-scheme: dark)">
+			<img src="<?php echo esc_url( sv_asset( 'img/logo.svg' ) ); ?>" width="320" height="49" alt="SmartVersum – Die smarte Energietransparenz, zur Startseite">
 		</picture>
 	</a>
 	<?php if ( sv_opt( 'portal_url' ) ) : ?>

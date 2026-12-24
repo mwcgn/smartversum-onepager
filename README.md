@@ -46,6 +46,10 @@ Impressum und Datenschutz stehen in `template-parts/`.
 
 Die Seite folgt automatisch der Geräteeinstellung. Beide Farbsätze stehen oben in `assets/css/main.css`.
 
+## Logo
+
+`logo.svg` für hellen, `logo-auf-dunkel.svg` für dunklen Hintergrund. Wortmarke in beiden Dateien gleich (`#f3183d`, `#989e90`), nur der Slogan wechselt zwischen Dunkel- und Hellgrau. Der Slogan ist als Pfad fest eingebaut (Source Sans 3, SIL Open Font License 1.1).
+
 ## Schrift
 
 Hanken Grotesk, SIL Open Font License 1.1, lokal eingebunden.

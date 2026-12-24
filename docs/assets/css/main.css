@@ -64,12 +64,14 @@ a:hover { text-decoration-thickness: 2px; }
 .sprung:focus { left: 1rem; top: 1rem; background: var(--grund); padding: .5rem 1rem; z-index: 2; }
 
 /* Umzugsbanner */
-.banner { background: var(--knopf); color: #fff; font-weight: 600; }
-.banner p { margin: 0 auto; text-align: center; text-wrap: balance; padding-block: .8rem; line-height: 1.4; }
+.banner { background: var(--knopf); color: #fff; font-weight: 600; font-size: 1.5em; }
+.banner p { margin: 0 auto; text-align: center; text-wrap: balance; padding-block: 1rem; line-height: 1.3; }
+.ganz { white-space: nowrap; }
 
 /* Kopf */
-.kopf { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.75rem; }
-.kopf-logo img { display: block; width: clamp(150px, 42vw, 232px); height: auto; }
+.kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.75rem; }
+/* Logo mit Slogan, in Kopf und Fuß gleich groß */
+.kopf-logo img, .fuss-logo { display: block; width: 320px; max-width: 100%; height: auto; }
 .kopf-link { font-weight: 600; font-size: 1rem; padding-block: .5rem; }
 
 /* Start */
@@ -106,7 +108,6 @@ h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.
 /* Fuß */
 .fuss { background: var(--fuss); color: #fff; margin-top: clamp(2rem, 5vw, 4rem); font-size: 1rem; }
 .fuss-innen { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; padding-block: 2rem; }
-.fuss img { display: block; }
 .fuss nav { display: flex; gap: 1.75rem; margin-left: auto; }
 .fuss a { color: #fff; padding-block: .6rem; }
 .fuss :focus-visible { outline-color: #fff; }
