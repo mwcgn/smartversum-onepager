@@ -26,6 +26,19 @@ function sv_opt( $key ) {
 	return get_theme_mod( 'sv_' . $key, $defaults[ $key ] );
 }
 
+/** Text ausgeben, ohne Zahlen von ihrem Bezug zu trennen („35 Jahren“, „Str. 6“, „51147 Köln“). */
+function sv_text( $text ) {
+	return preg_replace( '/(?<=\d) (?=\p{Lu})|(?<=\.) (?=\d)/u', "\u{00A0}", esc_html( $text ) );
+}
+
+/** Banner: jeder Satz ist ein eigener Block und beginnt bei Platzmangel in einer neuen Zeile. */
+function sv_banner( $text ) {
+	$saetze = preg_split( '/(?<=[.!?])\s+(?=\p{Lu})/u', sv_text( $text ) );
+	$html   = '<span class="satz">' . implode( '</span> <span class="satz">', $saetze ) . '</span>';
+	// Straßennamen nicht am Bindestrich trennen
+	return preg_replace( '/[^\s<>]+-[^\s<>]+/u', '<span class="ganz">$0</span>', $html );
+}
+
 function sv_tel_link() {
 	return 'tel:' . preg_replace( '/[^0-9+]/', '', sv_opt( 'telefon' ) );
 }

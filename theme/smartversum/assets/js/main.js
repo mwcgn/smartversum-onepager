@@ -12,7 +12,10 @@
 
 	fenster.forEach(function (d) {
 		d.querySelector('.fenster-zu').addEventListener('click', function () { d.close(); });
-		d.addEventListener('click', function (e) { if (e.target === d) { d.close(); } });
+		// Nur schließen, wenn auch der Druck außerhalb begann. Sonst schließt das Markieren von Text das Fenster.
+		var aussen = false;
+		d.addEventListener('pointerdown', function (e) { aussen = e.target === d; });
+		d.addEventListener('click', function (e) { if (e.target === d && aussen) { d.close(); } });
 		d.addEventListener('close', function () {
 			if (location.hash === '#' + d.id) {
 				history.replaceState(null, '', location.pathname + location.search);

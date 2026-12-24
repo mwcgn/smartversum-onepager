@@ -40,8 +40,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
-html:has(dialog[open]) { overflow: hidden; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; /* kein Sprung beim Öffnen */ }
 
 body {
 	margin: 0;
@@ -96,11 +96,17 @@ h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.
 .abschnitt::before { content: ""; position: absolute; top: 0; left: clamp(1.25rem, 5vw, 4rem); right: clamp(1.25rem, 5vw, 4rem); border-top: 1px solid var(--linie); }
 .abschnitt h2 { font-size: 1.375rem; line-height: 1.3; font-weight: 700; margin: 0; }
 .abschnitt p, .abschnitt address { margin: 0; max-width: 34em; font-size: 1.25rem; line-height: 1.5; }
+.abschnitt p { text-wrap: pretty; }
 .kontakt { display: flex; flex-wrap: wrap; gap: 1rem 4rem; }
 .kontakt address { font-style: normal; }
+@media (pointer: coarse) {
+	.kontakt a { display: inline-block; padding-block: .45rem; }
+	.kontakt p { margin-block: -.45rem; }
+}
 
-.knopf { display: inline-block; margin-top: 1.25rem; background: var(--knopf); color: #fff; font-weight: 600; text-decoration: none; padding: .85rem 1.4rem; border-radius: 3px; }
+.knopf { display: inline-block; margin-top: 1.25rem; background: var(--knopf); color: #fff; font-weight: 600; text-decoration: none; padding: .85rem 1.4rem; border-radius: 3px; transition: background-color .15s ease-out; }
 .knopf:hover { background: var(--knopf-aktiv); }
+.knopf:active, .fenster-zu:active { transform: translateY(1px); }
 
 .seite { padding-block: 3rem 5rem; }
 .seite h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.5rem; }
@@ -116,9 +122,15 @@ h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.
 /* Fenster für Impressum und Datenschutz */
 .fenster { width: min(54rem, 100% - 2rem); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: 4px; background: var(--flaeche); color: var(--text); overflow: auto; overscroll-behavior: contain; }
 .fenster::backdrop { background: var(--abdunkeln); }
+@media (prefers-reduced-motion: no-preference) {
+	.fenster[open] { animation: fenster-auf .22s cubic-bezier(.2, .8, .2, 1); }
+	.fenster[open]::backdrop { animation: einblenden .22s ease-out; }
+}
+@keyframes fenster-auf { from { opacity: 0; transform: translateY(12px); } }
+@keyframes einblenden { from { opacity: 0; } }
 .fenster-kopf { position: sticky; top: 0; background: var(--flaeche); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1.25rem, 4vw, 2.5rem); border-bottom: 1px solid var(--linie); }
 .fenster-kopf h2 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.75rem); line-height: 1.2; }
-.fenster-zu { font: inherit; font-size: 1rem; font-weight: 600; color: var(--rot-text); background: none; border: 1px solid currentColor; border-radius: 3px; padding: .5rem .9rem; cursor: pointer; }
+.fenster-zu { font: inherit; font-size: 1rem; font-weight: 600; color: var(--rot-text); background: none; border: 1px solid currentColor; border-radius: 3px; padding: .5rem .9rem; min-height: 2.75rem; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
 .fenster-zu:hover { background: var(--knopf); border-color: var(--knopf); color: #fff; }
 .fenster-text { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem; font-size: 1.0625rem; overflow-wrap: break-word; hyphens: auto; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; hyphenate-limit-chars: 10 4 4; }
 .fenster-text h3 { font-size: 1.125rem; line-height: 1.35; margin: 2rem 0 .4rem; }
@@ -128,6 +140,8 @@ h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.
 
 @media (max-width: 46rem) {
 	body { font-size: 1.0625rem; }
+	.satz { display: inline-block; }
+	.start { padding-top: 2rem; }
 	.abschnitt { grid-template-columns: 1fr; gap: .75rem; }
 	.fuss-innen { flex-direction: column; align-items: flex-start; }
 	.fuss nav { margin-left: 0; }

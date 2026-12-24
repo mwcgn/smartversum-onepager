@@ -17,7 +17,7 @@
 
 <?php if ( sv_opt( 'banner_an' ) && sv_opt( 'banner_text' ) ) : ?>
 <aside class="banner" aria-label="Hinweis zum Umzug">
-	<p class="breite"><?php echo preg_replace( '/\S+-\S+/u', '<span class="ganz">$0</span>', esc_html( sv_opt( 'banner_text' ) ) ); // Straßennamen nicht am Bindestrich trennen ?></p>
+	<p class="breite"><?php echo sv_banner( sv_opt( 'banner_text' ) ); ?></p>
 </aside>
 <?php endif; ?>
 

@@ -7,13 +7,13 @@
 		<p class="slogan"><?php echo esc_html( sv_opt( 'slogan' ) ); ?></p>
 		<div class="skala" aria-hidden="true"></div>
 		<?php if ( sv_opt( 'website_info' ) ) : ?>
-		<p class="info"><?php echo esc_html( sv_opt( 'website_info' ) ); ?></p>
+		<p class="info"><?php echo sv_text( sv_opt( 'website_info' ) ); ?></p>
 		<?php endif; ?>
 	</section>
 
 	<section class="abschnitt breite" id="unternehmen">
 		<h2>Unternehmen</h2>
-		<p><?php echo esc_html( sv_opt( 'unternehmen' ) ); ?></p>
+		<p><?php echo sv_text( sv_opt( 'unternehmen' ) ); ?></p>
 	</section>
 
 	<section class="abschnitt breite" id="kosten-melden">
