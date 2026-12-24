@@ -6,16 +6,14 @@
 }
 
 :root {
-	--rot: #f3183d;        /* Logorot, nur für große Flächen und Linien */
-	--rot-text: #c40d2e;   /* dunkler, damit Text und Knöpfe gut lesbar sind */
+	--rot: #f3183d;        /* Logorot, für alle roten Flächen und Linien */
+	--rot-text: #c40d2e;   /* dunkler, nur für Links und kleine Schrift */
 	--grau: #989e90;       /* Logograu */
 	--text: #2b2e28;
 	--linie: #d9dcd5;
 	--grund: #fff;
 	--flaeche: #fff;       /* Fenster für Impressum und Datenschutz */
-	--leise: #62675b;      /* Slogan */
-	--knopf: #c40d2e;      /* Banner und Knöpfe, Schrift darauf ist weiß */
-	--knopf-aktiv: #9e0a25;
+	--knopf-aktiv: #c40d2e;
 	--fuss: #2b2e28;
 	--abdunkeln: rgb(43 46 40 / .65);
 	color-scheme: light dark;
@@ -24,15 +22,11 @@
 /* Dunkle Fassung, folgt der Einstellung des Geräts */
 @media (prefers-color-scheme: dark) {
 	:root {
-		--rot: #ff3b5c;
-		--rot-text: #ff8496;
-		--grau: #8b9183;
+		--rot-text: #ff4a66;   /* heller, damit Links auf Dunkel lesbar sind */
 		--text: #eceee8;
 		--linie: #41453d;
 		--grund: #1b1d19;
 		--flaeche: #252822;
-		--leise: #b3b8ab;
-		--knopf-aktiv: #dc1b3f;
 		--fuss: #11120f;
 		--abdunkeln: rgb(0 0 0 / .7);
 	}
@@ -64,7 +58,8 @@ a:hover { text-decoration-thickness: 2px; }
 .sprung:focus { left: 1rem; top: 1rem; background: var(--grund); padding: .5rem 1rem; z-index: 2; }
 
 /* Umzugsbanner */
-.banner { background: var(--knopf); color: #fff; font-weight: 600; font-size: 1.5em; }
+/* Schriftgröße ist Kundenwunsch. Weiß auf Logorot braucht mindestens 24px oder fett ab 18,7px. */
+.banner { background: var(--rot); color: #fff; font-weight: 600; font-size: 1.5em; }
 .banner p { margin: 0 auto; text-align: center; text-wrap: balance; padding-block: 1rem; line-height: 1.3; }
 .ganz { white-space: nowrap; }
 
@@ -75,15 +70,14 @@ a:hover { text-decoration-thickness: 2px; }
 .kopf-link { font-weight: 600; font-size: 1rem; padding-block: .5rem; }
 
 /* Start */
-.start { padding-block: clamp(3rem, 9vw, 7rem) clamp(3rem, 7vw, 5rem); }
-h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.035em; font-weight: 700; margin: 0; text-wrap: balance; }
-.slogan { font-size: clamp(1.45rem, 3.4vw, 2.25rem); line-height: 1.25; margin: 1.1rem 0 0; color: var(--leise); }
+.start { padding-block: clamp(1.25rem, 2vw, 1.75rem) clamp(3rem, 7vw, 5rem); }
+h1 { font-size: clamp(2rem, 9.6vw, 5.5rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 700; margin: 0; text-wrap: balance; }
 
 /* Skala wie am Heizkostenverteiler, der rote Strich ist der Ablesewert */
 .skala {
 	position: relative;
 	height: 28px;
-	margin: clamp(2.5rem, 6vw, 4.5rem) 0 1.75rem;
+	margin: clamp(2.25rem, 5vw, 3.5rem) 0 1.75rem;
 	background:
 		repeating-linear-gradient(90deg, var(--grau) 0 1px, transparent 1px 60px) left bottom / 100% 20px no-repeat,
 		repeating-linear-gradient(90deg, var(--grau) 0 1px, transparent 1px 12px) left bottom / 100% 10px no-repeat;
@@ -104,7 +98,7 @@ h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.
 	.kontakt p { margin-block: -.45rem; }
 }
 
-.knopf { display: inline-block; margin-top: 1.25rem; background: var(--knopf); color: #fff; font-weight: 600; text-decoration: none; padding: .85rem 1.4rem; border-radius: 3px; transition: background-color .15s ease-out; }
+.knopf { display: inline-block; margin-top: 1.25rem; background: var(--rot); color: #fff; font-size: 1.1875rem; font-weight: 700; text-decoration: none; padding: .8rem 1.4rem; border-radius: 3px; transition: background-color .15s ease-out; }
 .knopf:hover { background: var(--knopf-aktiv); }
 .knopf:active, .fenster-zu:active { transform: translateY(1px); }
 
@@ -129,22 +123,31 @@ h1 { font-size: clamp(2.6rem, 9.2vw, 6.5rem); line-height: 1; letter-spacing: -.
 @keyframes fenster-auf { from { opacity: 0; transform: translateY(12px); } }
 @keyframes einblenden { from { opacity: 0; } }
 .fenster-kopf { position: sticky; top: 0; background: var(--flaeche); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem clamp(1.25rem, 4vw, 2.5rem); border-bottom: 1px solid var(--linie); }
-.fenster-kopf h2 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.75rem); line-height: 1.2; }
-.fenster-zu { font: inherit; font-size: 1rem; font-weight: 600; color: var(--rot-text); background: none; border: 1px solid currentColor; border-radius: 3px; padding: .5rem .9rem; min-height: 2.75rem; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
-.fenster-zu:hover { background: var(--knopf); border-color: var(--knopf); color: #fff; }
+.fenster-kopf h2 { min-width: 0; margin: 0; font-size: clamp(1.25rem, 4vw, 1.75rem); line-height: 1.2; }
+.fenster-zu { flex: none; font: inherit; font-size: 1rem; font-weight: 600; color: var(--rot-text); background: none; border: 1px solid currentColor; border-radius: 3px; padding: .5rem .9rem; min-height: 2.75rem; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out; }
+.fenster-zu:hover { background: var(--knopf-aktiv); border-color: var(--knopf-aktiv); color: #fff; }
 .fenster-text { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2.5rem; font-size: 1.0625rem; overflow-wrap: break-word; hyphens: auto; -webkit-hyphenate-limit-before: 4; -webkit-hyphenate-limit-after: 4; hyphenate-limit-chars: 10 4 4; }
 .fenster-text h3 { font-size: 1.125rem; line-height: 1.35; margin: 2rem 0 .4rem; }
 .fenster-text > :first-child { margin-top: 0; }
 .fenster-text p { margin: 0 0 .8rem; max-width: 42em; }
-.firmen { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0 2.5rem; }
+.firmen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 2rem 2.5rem; margin-top: 2rem; }
+.firmen h3 { margin-top: 0; }
+.firmen p:last-child { margin-bottom: 0; }
 
 @media (max-width: 46rem) {
 	body { font-size: 1.0625rem; }
 	.satz { display: inline-block; }
-	.start { padding-top: 2rem; }
 	.abschnitt { grid-template-columns: 1fr; gap: .75rem; }
 	.fuss-innen { flex-direction: column; align-items: flex-start; }
 	.fuss nav { margin-left: 0; }
+}
+
+/* Hier rutscht der Portal-Link unter das Logo */
+@media (max-width: 31rem) {
+	.kopf { row-gap: .5rem; padding-bottom: .5rem; }
+	.fenster-kopf { gap: .75rem; }
+	.fenster-kopf h2 { font-size: 1.125rem; }
+	.fenster-zu { padding-inline: .7rem; }
 }
 
 .fenster-text ul { margin: 0 0 .8rem; padding-left: 1.25rem; max-width: 42em; }

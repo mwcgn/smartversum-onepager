@@ -3,8 +3,7 @@
 
 <main id="inhalt">
 	<section class="start breite">
-		<h1><?php echo esc_html( sv_opt( 'titel' ) ); ?></h1>
-		<p class="slogan"><?php echo esc_html( sv_opt( 'slogan' ) ); ?></p>
+		<h1><?php echo sv_text( sv_opt( 'headline' ) ); ?></h1>
 		<div class="skala" aria-hidden="true"></div>
 		<?php if ( sv_opt( 'website_info' ) ) : ?>
 		<p class="info"><?php echo sv_text( sv_opt( 'website_info' ) ); ?></p>

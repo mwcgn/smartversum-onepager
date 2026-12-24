@@ -11,6 +11,7 @@ function sv_defaults() {
 	return array(
 		'banner_an'     => true,
 		'banner_text'   => 'Wir sind umgezogen. Sie finden uns jetzt in der Albin-Köbis-Str. 6, 51147 Köln.',
+		'headline'      => 'Ihr Messdienstleister aus Köln',
 		'titel'         => 'SmartVersum Gruppe',
 		'slogan'        => 'Die smarte Energietransparenz',
 		'website_info'  => 'Unsere neue Website ist in Arbeit. Bis dahin finden Sie hier die wichtigsten Angaben zu uns.',
@@ -94,8 +95,9 @@ add_action( 'customize_register', function ( $wp_customize ) {
 	$felder = array(
 		'banner_an'    => array( 'Umzugsbanner anzeigen', 'checkbox', 'sv_checkbox' ),
 		'banner_text'  => array( 'Text im Umzugsbanner', 'textarea', 'sanitize_textarea_field' ),
-		'titel'        => array( 'Überschrift', 'text', 'sanitize_text_field' ),
-		'slogan'       => array( 'Slogan', 'text', 'sanitize_text_field' ),
+		'headline'     => array( 'Überschrift', 'text', 'sanitize_text_field' ),
+		'titel'        => array( 'Name (Browser-Tab, Suchmaschinen, geteilte Links)', 'text', 'sanitize_text_field' ),
+		'slogan'       => array( 'Slogan (Browser-Tab, Suchmaschinen, geteilte Links)', 'text', 'sanitize_text_field' ),
 		'website_info' => array( 'Hinweis zur neuen Website (leer = ausgeblendet)', 'textarea', 'sanitize_textarea_field' ),
 		'unternehmen'  => array( 'Text Unternehmen', 'textarea', 'sanitize_textarea_field' ),
 		'portal_url'   => array( 'Adresse des Kundenportals (mit https://)', 'url', 'esc_url_raw' ),

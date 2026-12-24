@@ -7,7 +7,7 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="fenster-kopf">
-	<h2 id="datenschutz-titel">Datenschutzerklärung</h2>
+	<h2 id="datenschutz-titel">Datenschutz&shy;erklärung</h2>
 	<button type="button" class="fenster-zu">Schließen</button>
 </div>
 <div class="fenster-text">

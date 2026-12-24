@@ -5,9 +5,13 @@
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="color-scheme" content="light dark">
-	<meta name="theme-color" content="#c40d2e">
+	<meta name="theme-color" content="#f3183d">
 	<meta name="description" content="Messdienstleister aus Köln für die Heizkosten- und Nebenkostenabrechnung.">
 	<link rel="preload" href="<?php echo esc_url( sv_asset( 'fonts/hanken-grotesk-latin.woff2' ) ); ?>" as="font" type="font/woff2" crossorigin>
+	<?php if ( ! has_site_icon() ) : // Ein Website-Icon aus dem Customizer hat Vorrang. ?>
+	<link rel="icon" href="<?php echo esc_url( sv_asset( 'img/favicon.svg' ) ); ?>" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="<?php echo esc_url( sv_asset( 'img/apple-touch-icon.png' ) ); ?>">
+	<?php endif; ?>
 	<?php wp_head(); ?>
 	<noscript><style>dialog.fenster{display:block;position:static;margin:0 auto}.fenster-zu{display:none}</style></noscript>
 </head>

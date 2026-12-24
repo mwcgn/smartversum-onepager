@@ -38,7 +38,7 @@ php tools/build-preview.php
 
 ## Texte ändern
 
-Design > Customizer > „SmartVersum Inhalte“: Umzugsbanner (Text, an/aus), Überschrift, Slogan, Hinweis zur neuen Website, Unternehmenstext, Adresse des Kundenportals, Telefon und E-Mail. Ist die Portaladresse leer, verschwinden der Knopf und der Link im Kopf.
+Design > Customizer > „SmartVersum Inhalte“: Umzugsbanner (Text, an/aus), Überschrift, Name und Slogan (für Browser-Tab, Suchmaschinen und geteilte Links), Hinweis zur neuen Website, Unternehmenstext, Adresse des Kundenportals, Telefon und E-Mail. Ist die Portaladresse leer, verschwinden der Knopf und der Link im Kopf.
 
 Impressum und Datenschutz stehen in `template-parts/`.
 
@@ -49,6 +49,10 @@ Die Seite folgt automatisch der Geräteeinstellung. Beide Farbsätze stehen oben
 ## Logo
 
 `logo.svg` für hellen, `logo-auf-dunkel.svg` für dunklen Hintergrund. Wortmarke in beiden Dateien gleich (`#f3183d`, `#989e90`), nur der Slogan wechselt zwischen Dunkel- und Hellgrau. Der Slogan ist als Pfad fest eingebaut (Source Sans 3, SIL Open Font License 1.1).
+
+## Favicon
+
+`favicon.svg` und `apple-touch-icon.png` zeigen das S aus der Wortmarke. Ein Website-Icon aus dem Customizer ersetzt beide.
 
 ## Schrift
 
